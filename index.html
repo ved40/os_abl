@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CPU scheduling visualizer</title>
+<meta name="claude:search" content="Simulator for nine CPU scheduling algorithms including FCFS, SJF, SRTF, Priority, Round Robin, HRRN and MLFQ. Enter processes, step through a Gantt chart, compare metrics and get a recommended algorithm and time quantum.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><h1>Adaptive CPU Scheduling Visualizer</h1><p class="mute">Edit the processes, pick a goal, and see which algorithm does best on your workload.</p></header>
+<section><h2>Processes</h2>
+<div class="row" style="margin:0 0 10px"><label>Example workloads<select id="preset"></select></label><button id="rand">Random workload</button></div>
+<div class="scroll"><table><thead><tr><th>Process</th><th>Arrival</th><th>Burst</th><th>Priority (1 = highest)</th><th></th></tr></thead><tbody id="procs"></tbody></table></div>
+<div class="row"><button id="add">Add process</button>
+<label>Time quantum<input type="number" id="q" min="1" value="2"></label>
+<label class="check"><input type="checkbox" id="auto">Choose quantum automatically</label>
+<label>Context switch time<input type="number" id="cs" min="0" value="0"></label>
+<label>Performance goal<select id="goal"></select></label></div>
+<details id="csvBox" style="margin-top:10px"><summary>Paste processes as text</summary>
+<textarea id="csv" rows="5" aria-label="Processes, one per line" placeholder="arrival, burst, priority&#10;0, 7, 3&#10;2, 4, 1"></textarea>
+<button id="import">Load processes</button> <span id="csvMsg" class="mute"></span></details>
+<p id="err" role="alert"></p></section>
+<div id="out" style="display:contents">
+<section id="rec" aria-live="polite"></section>
+<section><h2>Gantt chart</h2><div class="row" style="margin:0 0 10px"><label>Algorithm<select id="algo"></select></label>
+<label>Speed<select id="speed"><option value="900">Slow</option><option value="450" selected>Normal</option><option value="150">Fast</option></select></label>
+<button id="play" class="pri">Play</button><input type="range" id="time" aria-label="Simulation time" min="0"></div>
+<div class="scroll"><div id="gantt"></div></div><p id="state" class="mute"></p></section>
+<section><h2>Per-process results</h2><div class="scroll"><table id="detail"></table></div></section>
+<section><h2 id="barTitle"></h2><div id="bars"></div></section>
+<section><h2>All algorithms compared</h2><div class="scroll"><table id="cmp"></table></div>
+<div class="row"><button id="export">Copy results as CSV</button><span id="copyMsg" class="mute"></span></div></section>
+<section><h2 id="sweepTitle"></h2><div id="sweep"></div></section>
+</div>
+</main>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
